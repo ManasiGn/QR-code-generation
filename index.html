@@ -9,8 +9,31 @@
 <body>
     <div class="container">
         <p>Enter you text or url</p>
-        <input type="text" placeholder="Text or URL">
-        <button>Generate QR code </button>
+        <input type="text" placeholder="Text or URL" id="qrText">
+        <div class="error">
+            <p>*Please enter the Text or URL</p>
+        </div>
+        <div id="imgBox">
+            <img src="" alt="" id="qrImage">
+        </div>
+        <button onclick="GenerateQR()">Generate QR code </button>
     </div>
+    <script>
+        let imgBox = document.getElementById("imgBox");
+        let qrImage = document.getElementById("qrImage");
+        let qrText = document.getElementById("qrText");
+        function GenerateQR(){
+            if(qrText.value.length > 0){
+                document.querySelector(".error").style.display = "none";
+                qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + qrText.value;
+                imgBox.classList.add("show-img");  
+            }
+            else{
+                document.querySelector(".error").style.display = "block";
+            }
+          
+        }
+
+    </script>
 </body>
 </html>
