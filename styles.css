@@ -67,3 +67,7 @@ body{
     color: red;
     margin-top: -18px;
 }
+#downloadBtn{
+    background: #30a43b;
+    margin-top: -10px;
+}

@@ -13,25 +13,44 @@
         <div class="error">
             <p>*Please enter the Text or URL</p>
         </div>
+        <input type="text" placeholder="File name (optional)" id="fileName">
         <div id="imgBox">
-            <img src="" alt="" id="qrImage">
+            <img src="" alt="" id="qrImage" crossorigin="anonymous">
         </div>
         <button onclick="GenerateQR()">Generate QR code </button>
+        <button onclick="downloadQR()" id="downloadBtn" style="display:none;">Download QR Code (JPG)</button>
     </div>
     <script>
         let imgBox = document.getElementById("imgBox");
         let qrImage = document.getElementById("qrImage");
         let qrText = document.getElementById("qrText");
+        let downloadBtn = document.getElementById("downloadBtn");
+
         function GenerateQR(){
             if(qrText.value.length > 0){
                 document.querySelector(".error").style.display = "none";
-                qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + qrText.value;
-                imgBox.classList.add("show-img");  
+                qrURL = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&format=jpg&data=" + encodeURIComponent(qrText.value);
+                qrImage.src = qrURL;
+                imgBox.classList.add("show-img"); 
+                downloadBtn.style.display = "block"; 
             }
             else{
                 document.querySelector(".error").style.display = "block";
+                downloadBtn.style.display = "none";
             }
           
+        }
+        function downloadQR(){
+            let name = document.getElementById("fileName").value.trim();
+            if(name === "") name = "qr-code";
+            fetch(qrURL)
+                .then(res => res.blob())
+                .then(blob => {
+                    const link = document.createElement("a");
+                    link.href = URL.createObjectURL(blob);
+                    link.download = name + ".jpg";
+                    link.click();
+                });
         }
 
     </script>
